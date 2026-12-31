@@ -11,7 +11,7 @@
 
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS, THEMES & SEASONAL SHIFTS
+       1. DESIGN TOKENS, THEMES & SEASONAL SHIFTS (EXACT ORIGINAL)
        ===================================================================== */
     :root {
       --paper: #FAF3E0;
@@ -41,6 +41,24 @@
       --font-hand: 'Caveat', 'Segoe Script', cursive;
       --font-type: 'Special Elite', 'Courier New', monospace;
       --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      /* Physical Open-Book Day Spread Tokens */
+      --book-cover-a: #4E3326;
+      --book-cover-b: #3A241A;
+      --book-foil: rgba(217, 164, 65, 0.35);
+      --diary-page-l: #FCF6E8;
+      --diary-page-r: #FBF5E6;
+      --diary-page-edge: #F2E4C6;
+      --diary-page-gutter: #E2D0AF;
+      --diary-rule: rgba(112, 134, 152, 0.20);
+      --diary-rule-strong: rgba(110, 84, 62, 0.38);
+      --diary-margin: rgba(186, 78, 66, 0.28);
+      --diary-dot: rgba(110, 84, 62, 0.22);
+      --diary-pen: #223554;
+      --edge-a: #EDE0C4;
+      --edge-b: #D5C19B;
+      --edge-c: #C7B089;
+      --fiber-opacity: 0.045;
     }
 
     body.lamp-mode {
@@ -59,6 +77,24 @@
       --gold-bg: rgba(217, 164, 65, 0.24);
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
       --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+
+      /* Lamp Mode Physical Open-Book Day Spread Tokens */
+      --book-cover-a: #1F1511;
+      --book-cover-b: #160F0C;
+      --book-foil: rgba(217, 164, 65, 0.28);
+      --diary-page-l: #362C25;
+      --diary-page-r: #342A23;
+      --diary-page-edge: #2B221D;
+      --diary-page-gutter: #1E1713;
+      --diary-rule: rgba(242, 230, 210, 0.12);
+      --diary-rule-strong: rgba(242, 230, 210, 0.28);
+      --diary-margin: rgba(208, 106, 94, 0.30);
+      --diary-dot: rgba(242, 230, 210, 0.17);
+      --diary-pen: #EFE2C8;
+      --edge-a: #4A3C32;
+      --edge-b: #342A23;
+      --edge-c: #241C17;
+      --fiber-opacity: 0.06;
     }
 
     /* Seasonal accents */
@@ -69,7 +105,7 @@
     [data-season="festive"] { --season-accent: #B8862D; --season-tint: rgba(217, 164, 65, 0.18); }
 
     /* =====================================================================
-       2. GLOBAL ZERO-OVERFLOW BOX MODEL & BASE
+       2. GLOBAL ZERO-OVERFLOW BOX MODEL & BASE (EXACT ORIGINAL)
        ===================================================================== */
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -104,7 +140,8 @@
     body.app-mode #appShell { display: flex; flex-direction: column; min-height: 100dvh; }
 
     #appShell, .app-main, .home-view, .day-view, .month-section,
-    .day-spread, .spread-page, .card, .modal-body, .spread-wrap {
+    .day-spread, .spread-page, .card, .modal-body, .spread-wrap,
+    .diary-book-shell, .diary-spread-wrap {
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -117,7 +154,7 @@
     }
 
     /* =====================================================================
-       3. AUTH SCREEN (ZERO APP HEADER, PURE VINTAGE CARD)
+       3. AUTH SCREEN (EXACT ORIGINAL VINTAGE CARD)
        ===================================================================== */
     #authScreen {
       position: relative;
@@ -301,7 +338,7 @@
     }
 
     /* =====================================================================
-       4. BUTTONS & PILLS
+       4. BUTTONS & PILLS (EXACT ORIGINAL)
        ===================================================================== */
     .btn {
       display: inline-flex;
@@ -344,7 +381,7 @@
     .btn-icon { width: 38px; min-width: 38px; padding: 0; }
 
     /* =====================================================================
-       5. STICKY TOP HEADER (ZERO HORIZONTAL SPILL AT 320px–1920px)
+       5. STICKY TOP HEADER (EXACT ORIGINAL)
        ===================================================================== */
     .app-header {
       position: sticky;
@@ -431,7 +468,7 @@
     }
 
     /* =====================================================================
-       6. APP MAIN CONTAINER & HOME SCREEN
+       6. APP MAIN CONTAINER & HOME SCREEN (EXACT ORIGINAL)
        ===================================================================== */
     .app-main {
       flex: 1 1 auto;
@@ -443,7 +480,6 @@
       .app-main { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
     }
 
-    /* Dashboard Stats Strip */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
@@ -498,7 +534,6 @@
       transition: width 0.4s ease;
     }
 
-    /* Controls Bar: Search + Scrollable Filter Chips */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -593,9 +628,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* =====================================================================
-       7. STRICT SVG CONTAINMENT FRAMES (FIXES ALL OVERFLOW BUGS!)
-       ===================================================================== */
+    /* STRICT SVG CONTAINMENT FRAMES */
     .mini-art-frame,
     .banner-art-frame,
     .almanac-art-frame,
@@ -614,7 +647,7 @@
     .banner-art-frame {
       aspect-ratio: 16 / 6;
       max-height: 190px;
-      border-radius: 10px;
+      border-radius: 3px;
     }
     .almanac-art-frame {
       aspect-ratio: 320 / 140;
@@ -639,9 +672,7 @@
       max-height: 100%;
     }
 
-    /* =====================================================================
-       8. MONTH BOOKSHELF & MINI-PAGE CARDS
-       ===================================================================== */
+    /* MONTH BOOKSHELF & MINI-PAGE CARDS (EXACT ORIGINAL) */
     .month-section {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -801,7 +832,7 @@
     .micro-pill.tier-amber { background: #FBEAD1; color: #8B571A; }
     .micro-pill.tier-terra { background: var(--terra-bg); color: #8A3329; }
 
-    /* All 365 Heatmap Wall */
+    /* All 365 Heatmap Wall (EXACT ORIGINAL) */
     .heatmap-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 52px), 1fr));
@@ -834,119 +865,6 @@
     .heat-dots { display: flex; gap: 2px; }
     .heat-dot { width: 4px; height: 4px; border-radius: 50%; }
 
-    /* =====================================================================
-       9. DAY PAGE OPEN-BOOK SPREAD & STICKER LAYER
-       ===================================================================== */
-    .day-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      width: 100%;
-    }
-    .day-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      width: 100%;
-      align-items: start;
-    }
-    @media (min-width: 1024px) {
-      .day-layout.with-toolbox {
-        grid-template-columns: minmax(0, 1fr) 268px;
-      }
-    }
-
-    .diary-spread-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      background: var(--paper);
-      border: 1px solid var(--line-strong);
-    }
-
-    /* Event decoration strip strictly clipped inside wrapper */
-    .event-deco-banner {
-      width: 100%;
-      overflow: hidden;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 600;
-      background: linear-gradient(90deg, rgba(217,164,65,0.18), rgba(201,184,217,0.18));
-      border-bottom: 1px dashed var(--line-strong);
-    }
-    .bunting-svg {
-      display: block;
-      width: 100%;
-      height: 18px;
-      pointer-events: none;
-    }
-
-    .day-spread {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      position: relative;
-      width: 100%;
-      background: var(--paper);
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 27px,
-        var(--line) 27px,
-        var(--line) 28px
-      );
-    }
-    @media (min-width: 1024px) {
-      .day-spread {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      }
-      .day-spread::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 2px;
-        transform: translateX(-50%);
-        border-left: 2px dashed var(--line-strong);
-        pointer-events: none;
-      }
-    }
-
-    .spread-page {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-      position: relative;
-    }
-
-    /* Clipped decorative washi corners */
-    .washi-corner {
-      position: absolute;
-      top: 6px;
-      width: 46px;
-      height: 14px;
-      background: rgba(201, 184, 217, 0.55);
-      border-left: 1px dotted rgba(62,47,38,0.2);
-      border-right: 1px dotted rgba(62,47,38,0.2);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .washi-corner.left { left: -6px; transform: rotate(-18deg); background: rgba(215, 229, 208, 0.72); }
-    .washi-corner.right { right: -6px; transform: rotate(18deg); background: rgba(242, 208, 203, 0.68); }
-
     .section-card {
       background: rgba(255, 251, 240, 0.78);
       border: 1px solid var(--line);
@@ -956,7 +874,6 @@
       position: relative;
     }
     body.lamp-mode .section-card { background: rgba(56, 46, 40, 0.84); }
-
     .section-head {
       display: flex;
       align-items: center;
@@ -977,159 +894,807 @@
       margin: 0;
     }
 
-    /* Mood Selector */
-    .mood-row {
+    /* =====================================================================
+       7. PART B: HYPER-REALISTIC PHYSICAL OPEN-BOOK DIARY SPREAD (DAY VIEW ONLY)
+       ===================================================================== */
+    .day-topbar {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
     }
-    .mood-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--paper-card);
+    .day-layout {
       display: grid;
-      place-items: center;
-      font-size: 20px;
-      transition: transform 0.12s, border-color 0.12s;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      width: 100%;
+      align-items: start;
     }
-    .mood-btn.active {
-      border: 2px solid var(--gold);
-      background: var(--gold-bg);
-      transform: scale(1.06);
+    @media (min-width: 1024px) {
+      .day-layout.with-toolbox {
+        grid-template-columns: minmax(0, 1fr) 268px;
+      }
     }
 
-    /* Tasks & Focus Timer */
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item {
-      border: 1px solid var(--line);
-      background: var(--paper-card);
+    /* Outer Hardcover Leather / Cloth Shell */
+    .diary-book-shell {
+      position: relative;
+      width: 100%;
+      padding: 10px 12px 12px;
+      border-radius: 14px;
+      background-color: var(--book-cover-a);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 4px),
+        linear-gradient(155deg, var(--book-cover-a), var(--book-cover-b));
+      box-shadow:
+        0 22px 46px rgba(45, 28, 16, 0.28),
+        0 8px 18px rgba(45, 28, 16, 0.18),
+        inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .diary-book-shell::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
       border-radius: 10px;
-      padding: 9px 10px;
+      border: 1px solid var(--book-foil);
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .diary-book-shell { padding: 6px 6px 8px; border-radius: 11px; }
+    }
+
+    /* Sandwiched Book Block with Dynamic Stacked Paper Thickness Edges */
+    .diary-block-row {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+    }
+    .paper-edge-left,
+    .paper-edge-right {
+      flex-shrink: 0;
+      position: relative;
+      background-image: repeating-linear-gradient(
+        to right,
+        var(--edge-a) 0px,
+        var(--edge-a) 1px,
+        var(--edge-b) 1px,
+        var(--edge-c) 2px
+      );
+      box-shadow: inset 0 2px 4px rgba(45,28,16,0.12), inset 0 -3px 5px rgba(45,28,16,0.18);
+    }
+    .paper-edge-left {
+      border-radius: 4px 0 0 4px;
+      border-right: 1px solid rgba(90, 66, 44, 0.28);
+    }
+    .paper-edge-right {
+      border-radius: 0 4px 4px 0;
+      border-left: 1px solid rgba(90, 66, 44, 0.28);
+    }
+    .paper-edge-bottom {
+      height: 6px;
+      margin: 0 3px;
+      border-radius: 0 0 4px 4px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--edge-a) 0px,
+        var(--edge-a) 1px,
+        var(--edge-b) 1px,
+        var(--edge-c) 2px
+      );
+      box-shadow: 0 3px 6px rgba(32, 18, 10, 0.26);
+    }
+
+    /* Inner Open Diary Spread Container */
+    .diary-spread-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      background: var(--diary-page-l);
+      box-shadow: inset 0 0 22px rgba(90, 62, 36, 0.08);
+    }
+
+    /* Subtle Cotton Paper Fiber Grain Overlay */
+    .paper-fiber-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: var(--fiber-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Dangling Burgundy Silk Ribbon Bookmark (Clickable to Pin Memory) */
+    .ribbon-bookmark {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 82px;
+      padding: 0;
+      border: none;
+      z-index: 12;
+      background: linear-gradient(90deg, #6E1D29 0%, #8B2635 28%, #B23A48 50%, #8B2635 72%, #6E1D29 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      box-shadow: 2px 5px 10px rgba(30, 14, 10, 0.34);
+      transform-origin: top center;
+      transition: transform 0.25s ease, height 0.25s ease;
+    }
+    .ribbon-bookmark:hover {
+      transform: translateX(-50%) rotate(3deg);
+    }
+    .ribbon-bookmark.is-pinned {
+      height: 92px;
+      transform: translateX(-50%) rotate(-2.5deg);
+    }
+    @media (max-width: 1023px) {
+      .ribbon-bookmark { left: auto; right: 20px; transform: none; height: 60px; width: 18px; }
+      .ribbon-bookmark:hover { transform: rotate(-3deg); }
+      .ribbon-bookmark.is-pinned { height: 70px; transform: rotate(2deg); }
+    }
+
+    /* Sewn Cotton Binding Stitches down the center spine crease */
+    .spine-stitches {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      z-index: 8;
+      pointer-events: none;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .spine-stitches { display: flex; }
+    }
+    .stitch-pair {
+      width: 14px;
+      height: 2px;
+      position: relative;
+      background: linear-gradient(90deg, rgba(60,40,22,0.5) 0px, #E8DCC2 2px, #CBB996 50%, #E8DCC2 calc(100% - 2px), rgba(60,40,22,0.5) 100%);
+      border-radius: 1px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.22);
+    }
+
+    /* Spread Grid + Concave Spine Gutter Shading */
+    .day-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      position: relative;
+      width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .day-spread {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .day-spread::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 56px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          to right,
+          transparent 0%,
+          rgba(62, 42, 24, 0.05) 26%,
+          rgba(42, 26, 14, 0.17) 47%,
+          rgba(26, 16, 8, 0.28) 50%,
+          rgba(255, 248, 232, 0.10) 53%,
+          rgba(62, 42, 24, 0.04) 76%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 7;
+      }
+      body.lamp-mode .day-spread::before {
+        background: linear-gradient(
+          to right,
+          transparent 0%,
+          rgba(0, 0, 0, 0.14) 26%,
+          rgba(0, 0, 0, 0.42) 47%,
+          rgba(0, 0, 0, 0.62) 50%,
+          rgba(255, 224, 178, 0.04) 53%,
+          rgba(0, 0, 0, 0.12) 76%,
+          transparent 100%
+        );
+      }
+    }
+
+    /* Individual Page Surfaces */
+    .spread-page {
+      padding: 22px 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 16px;
+      min-width: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* LEFT PAGE: Authentic Ruled Notebook + Crimson Vertical Margin */
+    .spread-page.diary-left {
+      background-color: var(--diary-page-l);
+      background-image:
+        linear-gradient(to right, transparent 0, transparent 41px, var(--diary-margin) 41px, var(--diary-margin) 42.5px, transparent 42.5px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, var(--diary-rule) 27px, var(--diary-rule) 28px),
+        linear-gradient(to right, var(--diary-page-edge) 0%, var(--diary-page-l) 8%, var(--diary-page-l) 86%, var(--diary-page-gutter) 100%);
+      padding-left: 52px;
+      padding-right: 32px;
+    }
+    @media (max-width: 1023px) {
+      .spread-page.diary-left {
+        background-image:
+          linear-gradient(to right, rgba(45,28,16,0.12) 0, rgba(45,28,16,0.03) 8px, transparent 14px),
+          linear-gradient(to right, transparent 0, transparent 25px, var(--diary-margin) 25px, var(--diary-margin) 26.5px, transparent 26.5px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, var(--diary-rule) 27px, var(--diary-rule) 28px);
+        padding-left: 34px;
+        padding-right: 16px;
+      }
+    }
+
+    /* RIGHT PAGE: Authentic Dot-Grid Journal Paper */
+    .spread-page.diary-right {
+      background-color: var(--diary-page-r);
+      background-image:
+        radial-gradient(var(--diary-dot) 1px, transparent 1.15px),
+        linear-gradient(to left, var(--diary-page-edge) 0%, var(--diary-page-r) 8%, var(--diary-page-r) 86%, var(--diary-page-gutter) 100%);
+      background-size: 22px 22px, 100% 100%;
+      padding-left: 34px;
+      padding-right: 26px;
+    }
+    @media (max-width: 1023px) {
+      .spread-page.diary-right {
+        border-top: 2px dashed var(--diary-rule-strong);
+        background-image:
+          radial-gradient(var(--diary-dot) 1px, transparent 1.15px),
+          linear-gradient(to right, rgba(45,28,16,0.10) 0, transparent 10px);
+        background-size: 22px 22px, 100% 100%;
+        padding-left: 18px;
+        padding-right: 16px;
+      }
+    }
+
+    /* Printed Vintage Date Header */
+    .diary-date-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 3px double var(--diary-rule-strong);
+      position: relative;
+    }
+    .diary-date-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .diary-date-main { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .diary-day-num {
+      font-family: var(--font-head);
+      font-size: clamp(46px, 7vw, 60px);
+      font-weight: 700;
+      line-height: 0.82;
+      color: var(--ink);
+      letter-spacing: -1px;
+    }
+    .diary-month-block { display: flex; flex-direction: column; gap: 2px; padding-bottom: 2px; }
+    .diary-month-label {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .diary-subline {
+      font-family: var(--font-type);
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .diary-day-index {
+      font-family: var(--font-type);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+
+    /* Tilted Distressed Rubber-Stamp Day Score Seal */
+    .score-stamp {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px double var(--ink-muted);
+      transform: rotate(-7deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-type);
+      color: var(--ink-muted);
+      opacity: 0.88;
+      background: rgba(252, 246, 232, 0.4);
+      user-select: none;
+    }
+    body.lamp-mode .score-stamp { background: rgba(54, 44, 37, 0.45); }
+    .score-stamp .s-big { font-size: 20px; font-weight: 700; line-height: 1; }
+    .score-stamp .s-den { font-size: 9px; line-height: 1.1; }
+    .score-stamp .s-yp  { font-size: 8.5px; margin-top: 2px; border-top: 1px dashed currentColor; padding-top: 1px; }
+    .score-stamp.tier-gold  { border-color: #9B6E14; color: #9B6E14; }
+    .score-stamp.tier-sage  { border-color: #3F6A3C; color: #3F6A3C; }
+    .score-stamp.tier-amber { border-color: #A8621B; color: #A8621B; }
+    .score-stamp.tier-terra { border-color: #A63D32; color: #A63D32; }
+    body.lamp-mode .score-stamp.tier-gold  { border-color: #E7BF68; color: #E7BF68; }
+    body.lamp-mode .score-stamp.tier-sage  { border-color: #8FC08A; color: #8FC08A; }
+    body.lamp-mode .score-stamp.tier-amber { border-color: #E5A562; color: #E5A562; }
+    body.lamp-mode .score-stamp.tier-terra { border-color: #E07D72; color: #E07D72; }
+
+    /* Subtle Mood Ink Stamps */
+    .diary-mood-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .mood-ink-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      opacity: 0.65;
+      transition: transform 0.14s, opacity 0.14s, border-color 0.14s;
+    }
+    .mood-ink-btn:hover { opacity: 1; transform: scale(1.08); }
+    .mood-ink-btn.active {
+      opacity: 1;
+      border-color: var(--terra);
+      border-style: dashed;
+      background: rgba(198, 93, 79, 0.08);
+      transform: rotate(-4deg) scale(1.08);
+    }
+
+    /* Taped Vintage Postcard / Polaroid Print */
+    .taped-postcard {
+      position: relative;
+      background: #FAF4E6;
+      color: #3E2F26;
+      padding: 8px 8px 12px;
+      border: 1px solid rgba(110, 84, 62, 0.28);
+      box-shadow: 0 5px 14px rgba(55, 38, 24, 0.18);
+      transform: rotate(-0.85deg);
+      margin: 4px 2px;
+      transition: transform 0.18s ease;
+    }
+    body.lamp-mode .taped-postcard {
+      background: #40342B;
+      color: #F2E6D2;
+      border-color: rgba(242, 230, 210, 0.2);
+    }
+    .taped-postcard.alt { transform: rotate(0.75deg); }
+    .taped-postcard:hover { transform: rotate(0deg); }
+    .taped-postcard .banner-art-frame svg { filter: sepia(0.08) contrast(0.98); }
+
+    .washi-strip {
+      position: absolute;
+      top: -6px;
+      width: 48px;
+      height: 15px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.85;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .washi-strip.tl {
+      left: 10px;
+      transform: rotate(-16deg);
+      background: repeating-linear-gradient(45deg, rgba(196,214,186,0.85) 0 4px, rgba(215,229,208,0.75) 4px 8px);
+      border-left: 1px dotted rgba(62,47,38,0.22);
+      border-right: 1px dotted rgba(62,47,38,0.22);
+    }
+    .washi-strip.tr {
+      right: 10px;
+      transform: rotate(15deg);
+      background: repeating-linear-gradient(-45deg, rgba(242,208,203,0.82) 0 4px, rgba(247,225,220,0.72) 4px 8px);
+      border-left: 1px dotted rgba(62,47,38,0.22);
+      border-right: 1px dotted rgba(62,47,38,0.22);
+    }
+
+    .postcard-body { padding: 8px 4px 0; }
+    .postcard-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .postcard-title {
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .postcard-seekh {
+      font-family: var(--font-hand);
+      font-size: 19px;
+      line-height: 1.28;
+      margin: 4px 0 6px;
+      color: var(--diary-pen);
+    }
+    .ink-action-link {
+      border: none;
+      background: transparent;
+      padding: 1px 0;
+      border-bottom: 1px dotted currentColor;
+      font-family: var(--font-type);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+    }
+    .ink-action-link:hover { color: var(--ink); border-bottom-style: solid; }
+    .ink-action-link.danger { color: var(--terra); }
+
+    /* Handwritten Section Headings directly on paper */
+    .diary-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid var(--diary-rule-strong);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .diary-section-title {
+      font-family: var(--font-type);
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--ink);
+    }
+    .diary-section-hint {
+      font-family: var(--font-hand);
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Tasks Written Directly on Ruled Paper Lines (NO plastic boxes!) */
+    .diary-task-list { display: flex; flex-direction: column; }
+    .diary-task-row {
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--diary-rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .diary-task-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
       min-width: 0;
     }
-    .task-item.status-done { background: var(--sage-bg); border-color: rgba(107,142,103,0.45); }
-    .task-item.status-missed { background: var(--terra-bg); border-color: rgba(198,93,79,0.45); }
-    .task-main-row {
+    .ink-check-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ink-check-btn svg { width: 24px; height: 24px; display: block; overflow: visible; }
+    .diary-task-title {
+      flex: 1 1 120px;
+      min-width: 0;
+      font-family: var(--font-hand);
+      font-size: 21px;
+      line-height: 1.18;
+      color: var(--diary-pen);
+      overflow-wrap: anywhere;
+      padding-top: 1px;
+    }
+    .diary-task-row.status-done .diary-task-title { color: #3F6A3C; }
+    body.lamp-mode .diary-task-row.status-done .diary-task-title { color: #9ED099; }
+    .diary-task-row.status-missed .diary-task-title {
+      color: var(--terra);
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+    .diary-main-tag {
+      font-family: var(--font-type);
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: 1px solid var(--diary-rule-strong);
+      padding: 1px 5px;
+      color: var(--ink-muted);
+      align-self: center;
+    }
+    .diary-timer-line {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-    .task-state-btn {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--line-strong);
-      background: var(--paper);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .task-item.status-done .task-state-btn { background: var(--sage); border-color: var(--sage); color: #fff; }
-    .task-item.status-missed .task-state-btn { background: var(--terra); border-color: var(--terra); color: #fff; }
-    .task-title {
-      flex: 1 1 130px;
-      min-width: 0;
-      font-size: 14px;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-    .task-item.status-missed .task-title { text-decoration: line-through; opacity: 0.8; }
-
-    .timer-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      padding-left: 33px;
       font-family: var(--font-type);
-      font-size: 12px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--line);
+      font-size: 11px;
+      color: var(--ink-soft);
+      flex-wrap: wrap;
     }
-
-    .reason-box {
+    .diary-reason-margin {
+      padding-left: 33px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(198,93,79,0.35);
+      gap: 5px;
+      padding-top: 3px;
     }
     .reason-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .reason-chip {
-      border: 1px solid rgba(198,93,79,0.35);
-      background: var(--paper-card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 600;
+      border: 1px dashed rgba(198,93,79,0.55);
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 3px;
+      padding: 2px 7px;
+      font-family: var(--font-type);
+      font-size: 10px;
     }
-    .reason-chip.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+    .reason-chip.active { background: var(--terra); color: #fff; border-style: solid; border-color: var(--terra); }
 
-    /* Add task / expense responsive forms */
-    .add-task-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
+    .pencil-input {
+      border: none;
+      border-bottom: 1.5px dashed var(--diary-rule-strong);
+      background: transparent;
+      padding: 5px 2px;
+      font-family: var(--font-hand);
+      font-size: 19px;
+      color: var(--diary-pen);
+      outline: none;
+      width: 100%;
       min-width: 0;
     }
-    .add-task-row .input { flex: 1 1 auto; min-width: 0; }
+    .pencil-input:focus { border-bottom-color: var(--gold); border-bottom-style: solid; }
 
-    .expense-form {
+    .add-task-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+      min-width: 0;
+    }
+    .add-task-row .pencil-input { flex: 1 1 auto; }
+
+    /* RIGHT PAGE: Bahi-Khata Expense Ledger */
+    .bahi-ledger {
+      border-top: 3px double var(--terra);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bahi-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bahi-title {
+      font-family: var(--font-head);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.05;
+    }
+    .bahi-total-box {
+      border: 1.5px solid var(--diary-rule-strong);
+      border-bottom: 3px double var(--diary-rule-strong);
+      padding: 3px 10px;
+      font-family: var(--font-type);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(252,246,232,0.5);
+    }
+    body.lamp-mode .bahi-total-box { background: rgba(40,32,27,0.5); }
+
+    .bahi-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--diary-rule-strong);
+      position: relative;
+      min-height: 54px;
+    }
+    .bahi-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 110px 92px auto;
+      grid-template-columns: minmax(0, 1fr) auto 74px 22px;
       gap: 6px;
       align-items: center;
-      margin-bottom: 10px;
+      padding: 5px 2px;
+      border-bottom: 1px solid var(--diary-rule);
+      font-size: 13px;
+    }
+    .bahi-desc {
+      font-family: var(--font-hand);
+      font-size: 19px;
+      color: var(--diary-pen);
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+    }
+    .bahi-cat {
+      font-family: var(--font-type);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--diary-rule-strong);
+      padding-left: 6px;
+      white-space: nowrap;
+    }
+    .bahi-amt {
+      font-family: var(--font-type);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .bahi-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 2px;
+      border-bottom: 3px double var(--diary-rule-strong);
+      font-family: var(--font-type);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .no-spend-stamp {
+      margin: 10px auto;
+      padding: 7px 16px;
+      border: 2px double #3F6A3C;
+      color: #3F6A3C;
+      font-family: var(--font-type);
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      transform: rotate(-8deg);
+      opacity: 0.85;
+      width: fit-content;
+      background: rgba(107, 142, 103, 0.08);
+    }
+    body.lamp-mode .no-spend-stamp { border-color: #9ED099; color: #9ED099; }
+
+    .bahi-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 98px 72px auto;
+      gap: 6px;
+      align-items: end;
     }
     @media (max-width: 600px) {
-      .expense-form {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      }
-      .expense-form .exp-desc { grid-column: 1 / -1; }
-      .expense-form .exp-add-btn { grid-column: 1 / -1; }
+      .bahi-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .bahi-form .exp-desc,
+      .bahi-form .exp-add-btn { grid-column: 1 / -1; }
+    }
+    .ledger-input, .ledger-select {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      border-bottom: 1px solid var(--diary-rule-strong);
+      background: transparent;
+      padding: 5px 2px;
+      font-size: 13px;
+      color: var(--diary-pen);
+      outline: none;
+    }
+    .ledger-select option { background: var(--paper-card); color: var(--ink); }
+
+    /* Fountain-Pen Ruled Note Sheet */
+    .journal-note-sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+    .paperclip-tab {
+      border: 1px solid var(--diary-rule-strong);
+      background: rgba(252,246,232,0.55);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-family: var(--font-type);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    body.lamp-mode .paperclip-tab { background: rgba(54,44,37,0.55); }
+    .paperclip-tab.pinned {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: #8A6112;
+      font-weight: 700;
+    }
+    body.lamp-mode .paperclip-tab.pinned { color: #F0C96E; }
+
+    .fountain-note-area {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      border: none;
+      background-color: transparent;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(112, 134, 152, 0.22) 29px,
+        rgba(112, 134, 152, 0.22) 30px
+      );
+      background-attachment: local;
+      font-family: var(--font-hand);
+      font-size: 21px;
+      line-height: 30px;
+      padding: 0 2px;
+      color: var(--diary-pen);
+      outline: none;
+    }
+    body.lamp-mode .fountain-note-area {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(242, 230, 210, 0.14) 29px,
+        rgba(242, 230, 210, 0.14) 30px
+      );
     }
 
-    .expense-row {
+    /* Printed Book Folio Footers */
+    .diary-page-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dotted var(--diary-rule-strong);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font-family: var(--font-type);
+      font-size: 10px;
+      color: var(--ink-muted);
       flex-wrap: wrap;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: var(--paper-card);
-      border: 1px solid var(--line);
-      font-size: 13px;
-      min-width: 0;
     }
-    .expense-desc { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
-    .expense-amt { font-family: var(--font-type); font-weight: 700; white-space: nowrap; }
 
-    /* Note Box */
-    .note-textarea {
-      width: 100%;
-      min-height: 118px;
-      resize: vertical;
-      font-family: var(--font-hand);
-      font-size: 19px;
-      line-height: 1.4;
-      background: var(--paper-card);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
+    /* Dec 31 Wax-Sealed Keepsake Invite inside Day Page */
+    .finale-wax-invite {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(247,232,191,0.7), rgba(243,217,146,0.5));
+      border: 1.5px dashed #A6751D;
+      color: #3E2F26;
+      border-radius: 4px;
     }
+    body.lamp-mode .finale-wax-invite { color: #F2E6D2; background: rgba(217,164,65,0.16); }
 
-    /* Sticker Overlay Layer */
+    /* Sticker Overlay Layer (EXACT ORIGINAL LOGIC) */
     .sticker-layer {
       position: absolute;
       inset: 0;
@@ -1149,12 +1714,13 @@
       display: grid;
       place-items: center;
       cursor: grab;
+      filter: drop-shadow(0 2px 4px rgba(32, 20, 10, 0.25));
     }
     .placed-sticker svg { width: 100%; height: 100%; display: block; pointer-events: none; }
     .placed-sticker.selected { outline: 2px dashed var(--gold); border-radius: 8px; }
     .sticker-layer:not(.editing) .placed-sticker { pointer-events: none; }
 
-    /* Desktop Sticker Toolbox Side Rail */
+    /* Sticker Toolbox Side Rail (EXACT ORIGINAL) */
     .toolbox-panel {
       background: var(--paper);
       border: 1px solid var(--line-strong);
@@ -1198,10 +1764,8 @@
     }
     .sticker-pick svg { width: 100%; height: 100%; display: block; }
 
-    /* Mobile Bottom Nav */
-    .mobile-bottom-nav {
-      display: none;
-    }
+    /* Mobile Bottom Nav (EXACT ORIGINAL) */
+    .mobile-bottom-nav { display: none; }
     @media (max-width: 767px) {
       .mobile-bottom-nav {
         display: grid;
@@ -1234,7 +1798,7 @@
     }
 
     /* =====================================================================
-       10. MODALS, ALMANAC & FINALE
+       8. MODALS, ALMANAC & FINALE (EXACT ORIGINAL)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1315,7 +1879,6 @@
       overflow: hidden;
     }
 
-    /* Toast */
     .toast-host {
       position: fixed;
       left: 50%;
@@ -1355,7 +1918,6 @@
       font-weight: 700;
     }
 
-    /* Celebration canvas inside Finale */
     .finale-hero {
       position: relative;
       overflow: hidden;
@@ -1382,18 +1944,31 @@
       margin: 8px 0;
     }
 
-    /* Print styling */
+    .note-textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      font-family: var(--font-hand);
+      font-size: 19px;
+      line-height: 1.4;
+      background: var(--paper-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
     @media print {
-      .app-header, .mobile-bottom-nav, .toolbox-panel, .day-topbar, .btn, .modal-backdrop { display: none !important; }
+      .app-header, .mobile-bottom-nav, .toolbox-panel, .day-topbar, .btn, .modal-backdrop, .ribbon-bookmark, .paper-edge-left, .paper-edge-right, .paper-edge-bottom { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
-      .diary-spread-wrap, .section-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+      .diary-book-shell { padding: 0 !important; background: none !important; box-shadow: none !important; }
+      .spread-page.diary-left, .spread-page.diary-right { background: #fff !important; border: 1px solid #ccc !important; }
     }
   </style>
 </head>
 <body class="auth-mode" data-season="winter">
 
   <!-- =================================================================
-       AUTHENTICATION SCREEN (STRICTLY SEPARATED FROM APP SHELL)
+       AUTHENTICATION SCREEN (EXACT ORIGINAL VINTAGE CARD)
        ================================================================= -->
   <section id="authScreen" aria-label="Sign in to Infill 2027">
     <button type="button" class="auth-lamp-btn" id="authLampToggle" title="Toggle Evening Lamp Mode" aria-label="Toggle dark mode">🌙</button>
@@ -1443,7 +2018,7 @@
   </section>
 
   <!-- =================================================================
-       MAIN APPLICATION SHELL (HIDDEN DURING AUTH-MODE)
+       MAIN APPLICATION SHELL (EXACT ORIGINAL)
        ================================================================= -->
   <div id="appShell">
     <header class="app-header">
@@ -1502,7 +2077,7 @@
       'use strict';
 
       /* =================================================================
-         1. CONSTANTS & OWNER MAPPING
+         1. CONSTANTS & OWNER MAPPING (EXACT ORIGINAL)
          ================================================================= */
       const OWNER_EMAIL = 'piyushydav@infill.diary';
       const OWNER_PASS = 'ZEN2027Py490239';
@@ -1561,16 +2136,9 @@
           const day = d.getDate();
           const key = `2027-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
           const info = {
-            key,
-            index: i,
-            dayOfYear: i + 1,
-            month: m,
-            monthName: MONTHS[m],
-            monthShort: MONTHS_SHORT[m],
-            day,
-            dow: d.getDay(),
-            dayShort: DAYS_SHORT[d.getDay()],
-            dayLong: DAYS_LONG[d.getDay()],
+            key, index: i, dayOfYear: i + 1,
+            month: m, monthName: MONTHS[m], monthShort: MONTHS_SHORT[m],
+            day, dow: d.getDay(), dayShort: DAYS_SHORT[d.getDay()], dayLong: DAYS_LONG[d.getDay()],
             season: seasonForMonth(m)
           };
           YEAR_DAYS.push(info);
@@ -1579,7 +2147,7 @@
       })();
 
       /* =================================================================
-         3. 42 UNIQUE 2027 HINDU FESTIVALS & NATIONAL HOLIDAYS
+         3. 42 UNIQUE 2027 HINDU FESTIVALS & NATIONAL HOLIDAYS (EXACT ORIGINAL)
          ================================================================= */
       const FESTIVALS_2027 = [
         { id: 'new-year', date: '2027-01-01', name: "New Year's Day", category: 'national', isLunar: false, seekh: 'Har naya saal ek kora panna hai — aaj se ek achhi aadat aur saaf sankalp shuru karo.' },
@@ -1627,7 +2195,7 @@
       ];
 
       /* =================================================================
-         4. ZERO-OVERFLOW INLINE SVG GENERATOR (NO FIXED WIDTH/HEIGHT!)
+         4. ZERO-OVERFLOW INLINE SVG GENERATOR (EXACT ORIGINAL 42/42)
          ================================================================= */
       let _svgSeq = 0;
       function svgUid(p) { return `${p}_${++_svgSeq}`; }
@@ -1701,7 +2269,6 @@
         return FESTIVAL_ART[id] ? FESTIVAL_ART[id]() : wrapSvg(svgUid('gen'),'#E6D5B8','#FAF3E0','#D7E5D0',`<circle cx="160" cy="70" r="24" fill="#D9A441"/>`);
       }
 
-      // Runtime 42/42 coverage check
       const missingFest = FESTIVALS_2027.filter(f => !FESTIVAL_ART[f.id]);
       if (missingFest.length) console.error('Missing FESTIVAL_ART keys:', missingFest.map(f => f.id));
 
@@ -1719,8 +2286,20 @@
         `);
       }
 
+      /* Hand-drawn organic SVG ink checkbox */
+      function renderInkCheckSVG(status) {
+        const box = `<path d="M3.5 4.2 Q12 2.8 20.4 4.1 Q21.2 12 20.1 20.3 Q12 21.3 3.8 20.2 Q2.9 12 3.5 4.2 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>`;
+        if (status === 'done') {
+          return `<svg viewBox="0 0 24 24" style="color:var(--sage)">${box}<path d="M5.5 12.2 L10.5 17.5 L21.5 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        }
+        if (status === 'missed') {
+          return `<svg viewBox="0 0 24 24" style="color:var(--terra)">${box}<path d="M6.2 6.5 L18 17.8 M17.8 6.2 L6.5 17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+        }
+        return `<svg viewBox="0 0 24 24" style="color:var(--ink-soft)">${box}</svg>`;
+      }
+
       /* =================================================================
-         5. CREATIVE TOOLBOX STICKERS (INLINE SVGs)
+         5. CREATIVE TOOLBOX STICKERS (EXACT ORIGINAL)
          ================================================================= */
       const STICKERS = [
         { id: 'stamp-done', label: 'DONE', ownerOnly: false, svg: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#6B8E67" stroke-width="4"/><text x="40" y="45" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#6B8E67">DONE</text></svg>` },
@@ -1748,24 +2327,21 @@
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.value = freq;
+          osc.type = type; osc.frequency.value = freq;
           gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
         } catch (_) {}
       }
 
       /* =================================================================
-         7. APPLICATION STATE & STORAGE (UID-ISOLATED)
+         7. APPLICATION STATE & STORAGE (UID-ISOLATED, EXACT ORIGINAL)
          ================================================================= */
-      let currentUser = null; // { uid, email, name, isOwner, mode: 'local'|'guest' }
+      let currentUser = null;
       let appData = createEmptyData();
       let route = { view: 'home', dayKey: getDefaultTodayKey() };
-      let homeViewMode = 'bookshelf'; // 'bookshelf' | 'grid'
+      let homeViewMode = 'bookshelf';
       let activeFilter = 'all';
       let searchQuery = '';
       let toolboxOpen = false;
@@ -1774,10 +2350,9 @@
       let stickerHistory = [];
       let stickerRedo = [];
       let timerInterval = null;
-      let activeTimer = null; // { dayKey, taskKey }
+      let activeTimer = null;
       let finalePreview = false;
       let saveTimer = null;
-      let lastUndoToast = null;
 
       function createEmptyData() {
         return {
@@ -1909,7 +2484,6 @@
         const monthlyScores = new Array(12).fill(0);
         const monthlyDays = new Array(12).fill(0);
         const monthlySpend = new Array(12).fill(0);
-
         const todayKey = getDefaultTodayKey();
 
         YEAR_DAYS.forEach(info => {
@@ -1957,55 +2531,29 @@
         monthlySpend.forEach((v, i) => { if (v > monthlySpend[maxSpendMonthIdx]) maxSpendMonthIdx = i; });
 
         return {
-          yearScore,
-          totalSpend,
-          curStreak,
-          bestStreak,
-          bestDay,
-          noSpendDays,
-          studyDone,
-          lyricsDone,
-          studySecs,
-          lyricsSecs,
-          tasksDone,
-          tasksMissed,
-          stickerCount,
-          reasonCounts,
-          catSpend,
-          monthlyScores,
-          monthlyDays,
-          monthlySpend,
+          yearScore, totalSpend, curStreak, bestStreak, bestDay, noSpendDays,
+          studyDone, lyricsDone, studySecs, lyricsSecs, tasksDone, tasksMissed,
+          stickerCount, reasonCounts, catSpend, monthlyScores, monthlyDays, monthlySpend,
           maxSpendMonth: MONTHS[maxSpendMonthIdx]
         };
       }
 
       /* =================================================================
-         9. HELPERS: FESTIVALS, EVENTS, ESCAPE, TOAST
+         9. HELPERS
          ================================================================= */
       function esc(s) {
         return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       }
-
       function allFestivals() {
         const list = FESTIVALS_2027.map(f => ({
-          ...f,
-          effectiveDate: appData.holidayOverrides?.[f.id] || f.date
+          ...f, effectiveDate: appData.holidayOverrides?.[f.id] || f.date
         }));
         (appData.customHolidays || []).forEach(c => list.push({ ...c, effectiveDate: c.date, isCustom: true }));
         return list;
       }
-
-      function festivalsForDay(key) {
-        return allFestivals().filter(f => f.effectiveDate === key);
-      }
-
-      function eventsForDay(key) {
-        return (appData.events || []).filter(ev => ev.date === key);
-      }
-
-      function fmtMoney(n) {
-        return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
-      }
+      function festivalsForDay(key) { return allFestivals().filter(f => f.effectiveDate === key); }
+      function eventsForDay(key) { return (appData.events || []).filter(ev => ev.date === key); }
+      function fmtMoney(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
 
       function showToast(msg, undoLabel, onUndo) {
         const host = document.getElementById('toastHost');
@@ -2014,8 +2562,7 @@
         el.innerHTML = `<span class="wrap-text">${esc(msg)}</span>`;
         if (undoLabel && onUndo) {
           const b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = undoLabel;
+          b.type = 'button'; b.textContent = undoLabel;
           b.onclick = () => { onUndo(); el.remove(); };
           el.appendChild(b);
         }
@@ -2032,14 +2579,13 @@
       }
 
       /* =================================================================
-         10. LOCAL DUAL-MODE AUTH
+         10. LOCAL DUAL-MODE AUTH (EXACT ORIGINAL)
          ================================================================= */
       function normalizeUserId(raw) {
         const v = (raw || '').trim().toLowerCase();
         if (v === 'piyushydav' || v === OWNER_EMAIL) return OWNER_EMAIL;
         return v;
       }
-
       function getLocalAccounts() {
         try { return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}'); }
         catch (_) { return {}; }
@@ -2047,18 +2593,15 @@
       function saveLocalAccounts(acc) {
         try { localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(acc)); } catch (_) {}
       }
-
       function setAuthMode(isAuth) {
         document.body.classList.toggle('auth-mode', isAuth);
         document.body.classList.toggle('app-mode', !isAuth);
       }
-
       function showAuthError(msg) {
         const el = document.getElementById('authError');
         el.textContent = msg;
         el.classList.toggle('show', Boolean(msg));
       }
-
       function enterApp(userObj) {
         currentUser = userObj;
         appData = loadUserData(userObj.uid);
@@ -2074,7 +2617,6 @@
         }
         render();
       }
-
       function signOut() {
         clearInterval(timerInterval);
         activeTimer = null;
@@ -2089,7 +2631,7 @@
       }
 
       /* =================================================================
-         11. RENDER HOME SCREEN
+         11. RENDER HOME SCREEN (EXACT ORIGINAL)
          ================================================================= */
       function dayMatchesFilter(info) {
         const d = appData.days[info.key];
@@ -2272,7 +2814,6 @@
 
         main.innerHTML = html;
 
-        // Bind Home events
         document.getElementById('homeSearchInput')?.addEventListener('input', e => {
           searchQuery = e.target.value;
           const pos = e.target.selectionStart;
@@ -2303,7 +2844,7 @@
       }
 
       /* =================================================================
-         12. RENDER DAY PAGE & 31 DEC FINALE
+         12. HYPER-REALISTIC PHYSICAL OPEN-BOOK DAY PAGE
          ================================================================= */
       function openDay(key) {
         if (!DAY_INDEX[key]) return;
@@ -2323,27 +2864,28 @@
         return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
       }
 
-      function renderTaskCard(d, info, keyName, label, isMain, taskObj) {
+      function renderDiaryTaskRow(d, info, keyName, label, isMain, taskObj) {
         const st = taskObj.status || 'pending';
-        const icon = st === 'done' ? '✓' : st === 'missed' ? '✕' : '';
         const isRunning = activeTimer && activeTimer.dayKey === info.key && activeTimer.taskKey === keyName;
-        return `<div class="task-item status-${st}">
-          <div class="task-main-row">
-            <button type="button" class="task-state-btn" data-cycle-task="${esc(keyName)}" aria-label="Toggle task status">${icon}</button>
-            <span class="task-title">${esc(label)}</span>
-            ${!isMain ? `<button type="button" class="btn btn-danger btn-sm" data-del-extra="${esc(taskObj.id)}">Del</button>` : `<span class="micro-pill">Main</span>`}
+        return `<div class="diary-task-row status-${st}">
+          <div class="diary-task-main">
+            <button type="button" class="ink-check-btn" data-cycle-task="${esc(keyName)}" aria-label="Toggle task status">${renderInkCheckSVG(st)}</button>
+            <span class="diary-task-title">${esc(label)}</span>
+            ${isMain
+              ? `<span class="diary-main-tag">Main</span>`
+              : `<button type="button" class="ink-action-link danger" data-del-extra="${esc(taskObj.id)}">Del</button>`}
           </div>
-          ${isMain ? `<div class="timer-row">
-            <span>⏱ ${formatTimer(taskObj.seconds)}</span>
-            <button type="button" class="btn btn-sm" data-timer-toggle="${esc(keyName)}">${isRunning ? 'Pause' : 'Play'}</button>
-            <button type="button" class="btn btn-sm" data-timer-reset="${esc(keyName)}">Reset</button>
+          ${isMain ? `<div class="diary-timer-line">
+            <span data-timer-display="${esc(keyName)}">⏱ ${formatTimer(taskObj.seconds)}</span>
+            <button type="button" class="ink-action-link" data-timer-toggle="${esc(keyName)}">${isRunning ? 'Pause' : 'Play'}</button>
+            <button type="button" class="ink-action-link" data-timer-reset="${esc(keyName)}">Reset</button>
           </div>` : ''}
-          ${st === 'missed' ? `<div class="reason-box">
-            <div class="section-sub">Kyun nahi hua?</div>
+          ${st === 'missed' ? `<div class="diary-reason-margin">
+            <div style="font-family:var(--font-hand); font-size:16px; color:var(--terra);">Kyun nahi hua?</div>
             <div class="reason-chips">
               ${REASON_CHIPS.map(c => `<button type="button" class="reason-chip ${taskObj.reasonChip === c ? 'active' : ''}" data-reason-chip="${esc(keyName)}|${esc(c)}">${c}</button>`).join('')}
             </div>
-            <input type="text" class="input" data-reason-text="${esc(keyName)}" value="${esc(taskObj.reasonText || '')}" placeholder="Apna reason likhein..." />
+            <input type="text" class="pencil-input" data-reason-text="${esc(keyName)}" value="${esc(taskObj.reasonText || '')}" placeholder="Apna reason likhein..." />
           </div>` : ''}
         </div>`;
       }
@@ -2361,8 +2903,17 @@
         const stats = computeYearStats();
         const monthAvg = stats.monthlySpend[info.month] / Math.max(1, stats.monthlyDays[info.month]);
         const isFinaleDay = info.key === '2027-12-31';
+        const isNarrow = window.innerWidth < 640;
+
+        const leftThick = isNarrow
+          ? Math.round(3 + (info.index / 364) * 6)
+          : Math.round(4 + (info.index / 364) * 18);
+        const rightThick = isNarrow
+          ? Math.round(3 + ((364 - info.index) / 364) * 6)
+          : Math.round(4 + ((364 - info.index) / 364) * 18);
 
         const visibleStickers = STICKERS.filter(s => isOwner() || !s.ownerOnly);
+        const dayNumPadded = String(info.day).padStart(2, '0');
 
         main.innerHTML = `
           <div class="day-topbar">
@@ -2379,146 +2930,194 @@
           </div>
 
           <div class="day-layout ${toolboxOpen ? 'with-toolbox' : ''}">
-            <div class="diary-spread-wrap" id="diarySpreadWrap" style="${evs.length ? `border-color:${esc(evs[0].accent || '#D9A441')}` : ''}">
-              ${evs.length ? `<div class="event-deco-banner">
-                <span>🎉 ${esc(evs.map(e => e.title).join(' • '))}</span>
-                <button type="button" class="btn btn-sm" id="dayAddEventBtn">+ Add Event</button>
-              </div>` : ''}
+            <div class="diary-book-shell">
+              <div class="diary-block-row">
+                <div class="paper-edge-left" style="width:${leftThick}px;" aria-hidden="true"></div>
 
-              <div class="sticker-layer ${stickerEditMode ? 'editing' : ''}" id="stickerLayer">
-                ${(d.stickers || []).map(st => {
-                  const def = STICKERS.find(x => x.id === st.type);
-                  if (!def) return '';
-                  return `<div class="placed-sticker ${selectedStickerId === st.id ? 'selected' : ''}" data-sticker-id="${esc(st.id)}"
-                    style="left:${st.xPercent}%; top:${st.yPercent}%; transform:translate(-50%,-50%) scale(${st.scale}) rotate(${st.rotation}deg); opacity:${st.opacity}; z-index:${st.zIndex || 1};">
-                    ${def.svg}
-                  </div>`;
-                }).join('')}
-              </div>
+                <div class="diary-spread-wrap" id="diarySpreadWrap">
+                  <div class="paper-fiber-overlay" aria-hidden="true"></div>
 
-              <div class="day-spread">
-                <!-- LEFT PAGE -->
-                <div class="spread-page">
-                  <div class="washi-corner left"></div>
-                  <div class="section-card">
-                    <div class="section-head">
-                      <div>
-                        <p class="section-sub" style="font-family:var(--font-type);">DAY ${info.dayOfYear} OF 365</p>
-                        <h1 class="section-title" style="font-size:26px;">${info.day} ${info.monthName} 2027</h1>
-                        <p class="section-sub">${info.dayLong} • ${info.season.toUpperCase()}</p>
-                      </div>
-                      <div style="text-align:right;">
-                        <span class="micro-pill ${sc.tier}" style="font-size:12px; padding:4px 10px;">${Math.round(sc.raw)} / 100</span>
-                        <div class="section-sub" style="margin-top:4px;">+${yearPts} Year Pts</div>
-                      </div>
-                    </div>
-                    <div class="mood-row">
-                      ${MOODS.map(m => `<button type="button" class="mood-btn ${d.mood === m.id ? 'active' : ''}" data-mood="${m.id}" title="${m.label}">${m.emoji}</button>`).join('')}
-                    </div>
+                  <button type="button" class="ribbon-bookmark ${d.pinned ? 'is-pinned' : ''}" id="ribbonPinBtn" title="Bookmark ribbon — Pin this day" aria-label="Bookmark ribbon — Pin this day"></button>
+
+                  <div class="spine-stitches" aria-hidden="true">
+                    <span class="stitch-pair"></span>
+                    <span class="stitch-pair"></span>
+                    <span class="stitch-pair"></span>
+                    <span class="stitch-pair"></span>
+                    <span class="stitch-pair"></span>
                   </div>
 
-                  ${fests.map(f => `<div class="section-card">
-                    <div class="banner-art-frame" style="margin-bottom:8px;">${renderFestivalSceneSVG(f.id)}</div>
-                    <div class="section-head" style="margin-bottom:4px;">
-                      <h3 class="section-title" style="font-size:18px;">🪔 ${esc(f.name)}</h3>
-                      ${f.isLunar ? `<span class="micro-pill">~ Panchang ±1d</span>` : ''}
-                    </div>
-                    <p class="wrap-text" style="font-family:var(--font-hand); font-size:18px; margin:0 0 8px;">"${esc(f.seekh)}"</p>
-                    <button type="button" class="btn btn-sm" data-save-seekh="${esc(f.name + ': ' + f.seekh)}">Note mein Save Karein</button>
-                  </div>`).join('')}
+                  <div class="sticker-layer ${stickerEditMode ? 'editing' : ''}" id="stickerLayer">
+                    ${(d.stickers || []).map(st => {
+                      const def = STICKERS.find(x => x.id === st.type);
+                      if (!def) return '';
+                      return `<div class="placed-sticker ${selectedStickerId === st.id ? 'selected' : ''}" data-sticker-id="${esc(st.id)}"
+                        style="left:${st.xPercent}%; top:${st.yPercent}%; transform:translate(-50%,-50%) scale(${st.scale}) rotate(${st.rotation}deg); opacity:${st.opacity}; z-index:${st.zIndex || 1};">
+                        ${def.svg}
+                      </div>`;
+                    }).join('')}
+                  </div>
 
-                  ${evs.map(ev => `<div class="section-card" style="border-color:${esc(ev.accent || '#D9A441')}">
-                    <div class="banner-art-frame" style="margin-bottom:8px;">${renderEventSceneSVG(ev.type, ev.accent)}</div>
-                    <div class="section-head">
-                      <h3 class="section-title" style="font-size:18px;">🎉 ${esc(ev.title)}</h3>
-                      <button type="button" class="btn btn-danger btn-sm" data-del-event="${esc(ev.id)}">Remove</button>
-                    </div>
-                    ${ev.notes ? `<p class="wrap-text" style="margin:0; font-size:13px;">${esc(ev.notes)}</p>` : ''}
-                  </div>`).join('')}
+                  <div class="day-spread">
+                    <!-- LEFT PAGE: Ruled Notebook + Crimson Margin -->
+                    <div class="spread-page diary-left">
+                      <header class="diary-date-header">
+                        <div class="diary-date-left">
+                          <div class="diary-date-main">
+                            <span class="diary-day-num">${dayNumPadded}</span>
+                            <div class="diary-month-block">
+                              <span class="diary-month-label">${info.monthName} 2027</span>
+                              <span class="diary-subline">${info.dayLong} • ${info.season}</span>
+                            </div>
+                          </div>
+                          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span class="diary-day-index">DAY ${info.dayOfYear} OF 365</span>
+                            <button type="button" class="ink-action-link" id="dayHeaderAddEventBtn">+ Add Event</button>
+                          </div>
+                          <div class="diary-mood-row" aria-label="Mood stamps">
+                            ${MOODS.map(m => `<button type="button" class="mood-ink-btn ${d.mood === m.id ? 'active' : ''}" data-mood="${m.id}" title="${m.label}">${m.emoji}</button>`).join('')}
+                          </div>
+                        </div>
 
-                  <div class="section-card">
-                    <div class="section-head">
-                      <h2 class="section-title">Tasks</h2>
-                      <span class="section-sub">Tap circle: Pending → ✅ → ❌</span>
+                        <div class="score-stamp ${sc.tier}" title="Daily Score">
+                          <span class="s-big">${sc.raw > 0 ? Math.round(sc.raw) : '—'}</span>
+                          <span class="s-den">/ 100</span>
+                          <span class="s-yp">+${yearPts} YP</span>
+                        </div>
+                      </header>
+
+                      ${isFinaleDay ? `<div class="finale-wax-invite">
+                        <span style="font-family:var(--font-hand); font-size:20px;">💌 2027 ka aakhiri panna — aapki report tayaar hai!</span>
+                        <button type="button" class="btn btn-gold btn-sm" id="inlineFinaleBtn">Open Sealed Finale</button>
+                      </div>` : ''}
+
+                      ${fests.map((f, idx) => `<article class="taped-postcard ${idx % 2 === 1 ? 'alt' : ''}">
+                        <span class="washi-strip tl" aria-hidden="true"></span>
+                        <span class="washi-strip tr" aria-hidden="true"></span>
+                        <div class="banner-art-frame">${renderFestivalSceneSVG(f.id)}</div>
+                        <div class="postcard-body">
+                          <div class="postcard-title-row">
+                            <h3 class="postcard-title">🪔 ${esc(f.name)}</h3>
+                            ${f.isLunar ? `<span style="font-family:var(--font-type); font-size:9.5px; color:var(--ink-muted);">~ Panchang ±1d</span>` : ''}
+                          </div>
+                          <p class="postcard-seekh">“${esc(f.seekh)}”</p>
+                          <button type="button" class="ink-action-link" data-save-seekh="${esc(f.name + ': ' + f.seekh)}">Save seekh to note</button>
+                        </div>
+                      </article>`).join('')}
+
+                      ${evs.map((ev, idx) => `<article class="taped-postcard ${(fests.length + idx) % 2 === 1 ? 'alt' : ''}" style="border-color:${esc(ev.accent || '#D9A441')}">
+                        <span class="washi-strip tl" aria-hidden="true"></span>
+                        <span class="washi-strip tr" aria-hidden="true"></span>
+                        <div class="banner-art-frame">${renderEventSceneSVG(ev.type, ev.accent)}</div>
+                        <div class="postcard-body">
+                          <div class="postcard-title-row">
+                            <h3 class="postcard-title">🎉 ${esc(ev.title)}</h3>
+                            <button type="button" class="ink-action-link danger" data-del-event="${esc(ev.id)}">Remove event</button>
+                          </div>
+                          ${ev.notes ? `<p class="postcard-seekh">${esc(ev.notes)}</p>` : ''}
+                        </div>
+                      </article>`).join('')}
+
+                      <div>
+                        <div class="diary-section-head">
+                          <h2 class="diary-section-title">Daily Tasks</h2>
+                          <span class="diary-section-hint">tap box: ✓ / ✕</span>
+                        </div>
+                        <div class="diary-task-list">
+                          ${renderDiaryTaskRow(d, info, 'mainStudy', '3 Hours Study', true, d.mainStudy)}
+                          ${isOwner() ? renderDiaryTaskRow(d, info, 'mainLyrics', '1 Hour Lyrics Writing', true, d.mainLyrics) : ''}
+                          ${(d.extraTasks || []).map(t => renderDiaryTaskRow(d, info, 'extra:' + t.id, t.title, false, t)).join('')}
+                        </div>
+                        <form class="add-task-row" id="addTaskForm">
+                          <input type="text" class="pencil-input" id="newTaskInput" placeholder="+ Add extra task..." />
+                          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                        </form>
+                      </div>
+
+                      <footer class="diary-page-footer">
+                        <span>Study +${sc.parts.study} ${isOwner() ? `| Lyrics +${sc.parts.lyrics} ` : ''}| Extra +${sc.parts.extra.toFixed(0)} | Expense +${sc.parts.expense} | Note +${sc.parts.note}</span>
+                        <span>← p. ${info.dayOfYear}</span>
+                      </footer>
                     </div>
-                    <div class="task-list">
-                      ${renderTaskCard(d, info, 'mainStudy', '3 Hours Study', true, d.mainStudy)}
-                      ${isOwner() ? renderTaskCard(d, info, 'mainLyrics', '1 Hour Lyrics Writing', true, d.mainLyrics) : ''}
-                      ${(d.extraTasks || []).map(t => renderTaskCard(d, info, 'extra:' + t.id, t.title, false, t)).join('')}
+
+                    <!-- RIGHT PAGE: Dot-Grid Journal & Bahi-Khata Ledger -->
+                    <div class="spread-page diary-right">
+                      <section class="bahi-ledger" aria-label="Expense Ledger">
+                        <div class="bahi-head">
+                          <div>
+                            <h2 class="bahi-title">Expense Ledger <small style="font-style:italic; font-weight:500; font-size:15px; color:var(--ink-muted);">Bahi-Khata</small></h2>
+                            <div style="font-family:var(--font-hand); font-size:16px; color:var(--ink-soft);">Din mein kahan-kahan kharcha hua</div>
+                          </div>
+                          <div class="bahi-total-box">${fmtMoney(spendTotal)}</div>
+                        </div>
+
+                        <label style="display:inline-flex; align-items:center; gap:7px; font-family:var(--font-hand); font-size:17px; color:var(--ink-soft); cursor:pointer;">
+                          <input type="checkbox" id="noSpendToggle" ${d.noSpend ? 'checked' : ''} />
+                          <span>Aaj koi kharcha nahi hua (₹0)</span>
+                        </label>
+
+                        <div class="bahi-table">
+                          ${(d.expenses || []).length === 0
+                            ? (d.noSpend
+                                ? `<div class="no-spend-stamp">NO SPEND DAY</div>`
+                                : `<p style="font-family:var(--font-hand); font-size:18px; color:var(--ink-muted); text-align:center; margin:12px 0;">Abhi koi expense add nahi hua — chai ka bill bhi chalega!</p>`)
+                            : (d.expenses || []).map(e => `<div class="bahi-row">
+                                <span class="bahi-desc">${esc(e.desc)}</span>
+                                <span class="bahi-cat">${esc(e.category)}</span>
+                                <span class="bahi-amt">${fmtMoney(e.amount)}</span>
+                                <button type="button" class="ink-action-link danger" style="border:none; font-size:13px;" data-del-exp="${esc(e.id)}" aria-label="Delete expense">✕</button>
+                              </div>`).join('')}
+                        </div>
+
+                        <div class="bahi-total-row">
+                          <span>TOTAL</span>
+                          <span>${fmtMoney(spendTotal)}</span>
+                        </div>
+
+                        <form class="bahi-form" id="addExpenseForm">
+                          <input type="text" class="ledger-input exp-desc" id="expDesc" placeholder="Item (e.g. Chai, Book)" />
+                          <select class="ledger-select" id="expCat">${EXPENSE_CATS.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+                          <input type="number" step="0.01" min="0" class="ledger-input" id="expAmt" placeholder="₹" />
+                          <button type="submit" class="btn btn-primary btn-sm exp-add-btn">Add</button>
+                        </form>
+
+                        <div style="margin-top:2px;">
+                          <div style="font-family:var(--font-type); font-size:10px; color:var(--ink-muted);">Monthly avg/day: ${fmtMoney(monthAvg)}</div>
+                          <div class="progress-track" style="height:4px;"><div class="progress-fill" style="width:${Math.min(100, monthAvg > 0 ? (spendTotal / (monthAvg * 2)) * 100 : (spendTotal > 0 ? 50 : 0))}%"></div></div>
+                        </div>
+                      </section>
+
+                      <section class="journal-note-sheet" aria-label="Aaj ka Note and Notice">
+                        <div class="diary-section-head" style="margin-bottom:4px;">
+                          <h2 class="diary-section-title">Aaj ka Note &amp; Notice</h2>
+                          <button type="button" class="paperclip-tab ${d.pinned ? 'pinned' : ''}" id="pinNoteBtn">
+                            ${d.pinned ? '📎 Pinned Memory' : '📎 Pin Memory'}
+                          </button>
+                        </div>
+
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+                          <button type="button" class="reason-chip" style="border-color:var(--diary-rule-strong);" data-quick-note="Aaj sab smooth tha.">Aaj sab smooth tha</button>
+                          <button type="button" class="reason-chip" style="border-color:var(--diary-rule-strong);" data-quick-note="Important deadline yaad rakhna.">Important deadline</button>
+                        </div>
+
+                        <textarea class="fountain-note-area" id="dayNoteInput" placeholder="Aaj ka highlight, zaroori notice, ya khayaal likhein...">${esc(d.note || '')}</textarea>
+                      </section>
+
+                      <footer class="diary-page-footer">
+                        <span>Page ${info.dayOfYear} • 2027</span>
+                        <span>— ${info.dayOfYear} —</span>
+                        <span>p. ${info.dayOfYear} →</span>
+                      </footer>
                     </div>
-                    <form class="add-task-row" id="addTaskForm">
-                      <input type="text" class="input" id="newTaskInput" placeholder="+ Add extra task..." />
-                      <button type="submit" class="btn btn-primary btn-sm">Add</button>
-                    </form>
                   </div>
                 </div>
 
-                <!-- RIGHT PAGE -->
-                <div class="spread-page">
-                  <div class="washi-corner right"></div>
-                  <div class="section-card">
-                    <div class="section-head">
-                      <div>
-                        <h2 class="section-title">Expense List</h2>
-                        <p class="section-sub">Din mein kahan-kahan kharcha hua aur kitna</p>
-                      </div>
-                      <strong style="font-family:var(--font-type); font-size:15px;">${fmtMoney(spendTotal)}</strong>
-                    </div>
-
-                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:10px; cursor:pointer;">
-                      <input type="checkbox" id="noSpendToggle" ${d.noSpend ? 'checked' : ''} />
-                      <span>Aaj koi kharcha nahi hua (₹0)</span>
-                    </label>
-
-                    <form class="expense-form" id="addExpenseForm">
-                      <input type="text" class="input exp-desc" id="expDesc" placeholder="Item (e.g. Chai, Book)" />
-                      <select class="select" id="expCat">${EXPENSE_CATS.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
-                      <input type="number" step="0.01" min="0" class="input" id="expAmt" placeholder="₹" />
-                      <button type="submit" class="btn btn-primary btn-sm exp-add-btn">Add</button>
-                    </form>
-
-                    <div style="display:flex; flex-direction:column; gap:6px;">
-                      ${(d.expenses || []).length === 0
-                        ? `<p class="section-sub" style="text-align:center; padding:8px;">Abhi koi expense add nahi hua — chai ka bill bhi chalega!</p>`
-                        : (d.expenses || []).map(e => `<div class="expense-row">
-                            <span class="expense-desc">${esc(e.desc)} <span class="micro-pill">${esc(e.category)}</span></span>
-                            <span class="expense-amt">${fmtMoney(e.amount)}</span>
-                            <button type="button" class="btn btn-danger btn-sm" data-del-exp="${esc(e.id)}">✕</button>
-                          </div>`).join('')}
-                    </div>
-
-                    <div style="margin-top:10px;">
-                      <div class="section-sub">Monthly avg/day: ${fmtMoney(monthAvg)}</div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, monthAvg > 0 ? (spendTotal / (monthAvg * 2)) * 100 : (spendTotal > 0 ? 50 : 0))}%"></div></div>
-                    </div>
-                  </div>
-
-                  <div class="section-card">
-                    <div class="section-head">
-                      <h2 class="section-title">Important Notice &amp; Aaj ka Note</h2>
-                      <button type="button" class="btn btn-sm ${d.pinned ? 'btn-gold' : ''}" id="pinNoteBtn">${d.pinned ? '⭐ Pinned Memory' : '☆ Pin Memory'}</button>
-                    </div>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                      <button type="button" class="chip" data-quick-note="Aaj sab smooth tha.">Aaj sab smooth tha</button>
-                      <button type="button" class="chip" data-quick-note="Important deadline yaad rakhna.">Important deadline</button>
-                    </div>
-                    <textarea class="note-textarea" id="dayNoteInput" placeholder="Aaj ka highlight, zaroori notice, ya khayaal likhein...">${esc(d.note || '')}</textarea>
-                  </div>
-
-                  <div class="section-card">
-                    <div class="section-head" style="margin-bottom:4px;">
-                      <h3 class="section-title" style="font-size:16px;">Score Breakdown</h3>
-                      <span class="micro-pill ${sc.tier}">${Math.round(sc.raw)}/100</span>
-                    </div>
-                    <p class="section-sub" style="font-family:var(--font-type);">
-                      Study +${sc.parts.study} ${isOwner() ? `| Lyrics +${sc.parts.lyrics} ` : ''}| Extra +${sc.parts.extra.toFixed(0)} | Expense +${sc.parts.expense} | Note +${sc.parts.note}
-                    </p>
-                  </div>
-                </div>
+                <div class="paper-edge-right" style="width:${rightThick}px;" aria-hidden="true"></div>
               </div>
+              <div class="paper-edge-bottom" aria-hidden="true"></div>
             </div>
 
-            <!-- Sticker Toolbox -->
+            <!-- Sticker Toolbox (EXACT ORIGINAL) -->
             <aside class="toolbox-panel ${toolboxOpen ? 'open' : ''}" aria-label="Sticker Toolbox">
               <div class="section-head" style="margin:0;">
                 <h3 class="section-title" style="font-size:18px;">Creative Toolbox</h3>
@@ -2563,8 +3162,18 @@
         document.getElementById('toggleToolboxBtn')?.addEventListener('click', () => { toolboxOpen = !toolboxOpen; if (toolboxOpen) stickerEditMode = true; renderDay(document.getElementById('appMain')); });
         document.getElementById('closeToolboxBtn')?.addEventListener('click', () => { toolboxOpen = false; renderDay(document.getElementById('appMain')); });
         document.getElementById('toggleEditModeBtn')?.addEventListener('click', () => { stickerEditMode = !stickerEditMode; renderDay(document.getElementById('appMain')); });
-        document.getElementById('dayAddEventBtn')?.addEventListener('click', () => openAddEventModal(info.key));
+        document.getElementById('dayHeaderAddEventBtn')?.addEventListener('click', () => openAddEventModal(info.key));
         document.getElementById('openFinaleBtn')?.addEventListener('click', () => { finalePreview = true; openFinaleModal(); });
+        document.getElementById('inlineFinaleBtn')?.addEventListener('click', () => { finalePreview = true; openFinaleModal(); });
+
+        const togglePin = () => {
+          d.pinned = !d.pinned;
+          scheduleSave();
+          showToast(d.pinned ? 'Memory pinned!' : 'Pin removed');
+          renderDay(document.getElementById('appMain'));
+        };
+        document.getElementById('ribbonPinBtn')?.addEventListener('click', togglePin);
+        document.getElementById('pinNoteBtn')?.addEventListener('click', togglePin);
 
         document.querySelectorAll('[data-mood]').forEach(b => b.addEventListener('click', () => {
           d.mood = d.mood === b.dataset.mood ? '' : b.dataset.mood;
@@ -2582,7 +3191,6 @@
           scheduleSave(); showToast('Event removed'); renderDay(document.getElementById('appMain'));
         }));
 
-        // Task state cycle
         document.querySelectorAll('[data-cycle-task]').forEach(b => b.addEventListener('click', () => {
           const k = b.dataset.cycleTask;
           const obj = k === 'mainStudy' ? d.mainStudy : k === 'mainLyrics' ? d.mainLyrics : (d.extraTasks || []).find(t => 'extra:' + t.id === k);
@@ -2593,7 +3201,6 @@
           scheduleSave(); renderDay(document.getElementById('appMain'));
         }));
 
-        // Timer controls
         document.querySelectorAll('[data-timer-toggle]').forEach(b => b.addEventListener('click', () => {
           const tk = b.dataset.timerToggle;
           if (activeTimer && activeTimer.dayKey === info.key && activeTimer.taskKey === tk) {
@@ -2605,8 +3212,8 @@
               const target = ensureDay(activeTimer.dayKey)[activeTimer.taskKey];
               if (target) { target.seconds = (target.seconds || 0) + 1; scheduleSave(); }
               if (route.view === 'day' && route.dayKey === activeTimer.dayKey) {
-                const row = document.querySelector(`[data-timer-toggle="${activeTimer.taskKey}"]`)?.parentElement?.querySelector('span');
-                if (row) row.textContent = '⏱ ' + formatTimer(target.seconds);
+                const disp = document.querySelector(`[data-timer-display="${activeTimer.taskKey}"]`);
+                if (disp) disp.textContent = '⏱ ' + formatTimer(target.seconds);
               }
             }, 1000);
           }
@@ -2650,7 +3257,6 @@
           renderDay(document.getElementById('appMain'));
         }));
 
-        // Expense
         document.getElementById('noSpendToggle')?.addEventListener('change', e => {
           d.noSpend = e.target.checked; scheduleSave(); renderDay(document.getElementById('appMain'));
         });
@@ -2675,10 +3281,6 @@
           renderDay(document.getElementById('appMain'));
         }));
 
-        // Note
-        document.getElementById('pinNoteBtn')?.addEventListener('click', () => {
-          d.pinned = !d.pinned; scheduleSave(); renderDay(document.getElementById('appMain'));
-        });
         document.querySelectorAll('[data-quick-note]').forEach(b => b.addEventListener('click', () => {
           d.note = (d.note ? d.note + '\n' : '') + b.dataset.quickNote;
           scheduleSave(); renderDay(document.getElementById('appMain'));
@@ -2687,7 +3289,6 @@
           d.note = e.target.value; scheduleSave();
         });
 
-        // Stickers add + drag
         document.querySelectorAll('[data-add-sticker]').forEach(b => b.addEventListener('click', () => {
           pushStickerUndo(d);
           const id = 's_' + Date.now();
@@ -2724,7 +3325,6 @@
           document.getElementById('stOp')?.addEventListener('input', e => { stObj.opacity = parseFloat(e.target.value); scheduleSave(); updateStickerDom(stObj); });
         }
 
-        // Pointer drag (clamped strictly within [2, 98])
         const layer = document.getElementById('stickerLayer');
         if (layer && stickerEditMode) {
           layer.querySelectorAll('.placed-sticker').forEach(el => {
@@ -2999,7 +3599,7 @@
       }
 
       /* =================================================================
-         14. GLOBAL EVENT BINDINGS
+         14. GLOBAL EVENT BINDINGS (EXACT ORIGINAL)
          ================================================================= */
       function toggleLamp() {
         document.body.classList.toggle('lamp-mode');
@@ -3020,7 +3620,6 @@
         document.getElementById('soundToggleBtn').textContent = soundOn ? '🔊' : '🔇';
       });
 
-      // Auth tabs
       let authTab = 'signin';
       document.querySelectorAll('[data-auth-tab]').forEach(b => b.addEventListener('click', () => {
         authTab = b.dataset.authTab;
@@ -3070,7 +3669,6 @@
         enterApp({ uid: 'guest', email: 'guest@local', name: 'Guest', isOwner: false, mode: 'guest' });
       });
 
-      // Header buttons
       document.getElementById('brandHomeBtn').addEventListener('click', () => { route = { view: 'home', dayKey: route.dayKey }; render(); });
       document.getElementById('topTodayBtn').addEventListener('click', () => openDay(getDefaultTodayKey()));
       document.getElementById('topAddEventBtn').addEventListener('click', () => openAddEventModal());
@@ -3096,7 +3694,6 @@
         document.getElementById('mmSignOut').onclick = signOut;
       });
 
-      // Mobile bottom nav
       document.querySelectorAll('[data-mb]').forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.mb;
         if (a === 'home') { route = { view: 'home', dayKey: route.dayKey }; render(); }
@@ -3109,7 +3706,6 @@
         else if (a === 'stats') openInsightsModal();
       }));
 
-      // Keyboard shortcuts
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeModal();
         if (route.view === 'day' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
